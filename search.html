@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Prediction</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #38bdf8;
+            border: none;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 22px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .red { background: #ef4444; }
+        .yellow { background: #facc15; color: black; }
+        .green { background: #22c55e; color: black; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Search Churn Prediction</h1>
+
+    <select id="model">
+        <option value="random_forest">Random Forest</option>
+        <option value="svm">SVM</option>
+        <option value="logistic_regression">Logistic Regression</option>
+        <option value="gradient_boosting">Gradient Boosting</option>
+    </select>
+
+    <input type="number" id="age" placeholder="Age">
+    <input type="number" id="totalPurchases" placeholder="Total Purchases">
+    <input type="number" id="avgPurchaseValue" placeholder="Average Purchase Value">
+    <input type="number" id="totalSpend" placeholder="Total Spend">
+    <input type="number" id="monthlySpend" placeholder="Monthly Spend">
+    <input type="number" id="pagesViewed" placeholder="Pages Viewed Per Session">
+    <input type="number" id="supportTickets" placeholder="Support Tickets">
+    <input type="number" id="premium" placeholder="Has Premium Membership (0/1)">
+    <input type="number" id="lastInteraction" placeholder="Last Interaction Days Ago">
+
+    <button onclick="predict()">Predict Churn</button>
+
+    <div id="result" class="result"></div>
+
+</div>
+
+<script>
+function predict() {
+
+    let features = [
+        parseFloat(document.getElementById("age").value || 0),
+        parseFloat(document.getElementById("totalPurchases").value || 0),
+        parseFloat(document.getElementById("avgPurchaseValue").value || 0),
+        parseFloat(document.getElementById("totalSpend").value || 0),
+        parseFloat(document.getElementById("monthlySpend").value || 0),
+        parseFloat(document.getElementById("pagesViewed").value || 0),
+        parseFloat(document.getElementById("supportTickets").value || 0),
+        parseFloat(document.getElementById("premium").value || 0),
+        parseFloat(document.getElementById("lastInteraction").value || 0)
+    ];
+
+    let model = document.getElementById("model").value;
+
+    fetch("/search_predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            model: model,
+            features: features
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        let prob = data.churn_probability;
+
+        let color = "green";
+        if (prob > 70) color = "red";
+        else if (prob >= 40) color = "yellow";
+
+        document.getElementById("result").innerHTML =
+            `Churn Probability: ${prob}%`;
+
+        document.getElementById("result").className = "result " + color;
+    });
+}
+</script>
+
+</body>
+</html>

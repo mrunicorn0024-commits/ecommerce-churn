@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction - ChurnAI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        /* MODEL BUTTONS */
+        .models {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .model-btn {
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            background: #334155;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .model-btn:hover {
+            background: #38bdf8;
+            color: black;
+        }
+
+        /* APP GRID */
+        .apps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .app-card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input {
+            width: 80%;
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border: none;
+            background: #38bdf8;
+            color: black;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        /* RESULT BOX */
+        .result {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 22px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .red { background: #ef4444; }
+        .yellow { background: #facc15; color: black; }
+        .green { background: #22c55e; color: black; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>E-Commerce Churn Prediction</h1>
+
+    <!-- MODEL SELECTION -->
+    <div class="models">
+        <button class="model-btn" onclick="selectModel('random_forest')">Random Forest</button>
+        <button class="model-btn" onclick="selectModel('svm')">SVM</button>
+        <button class="model-btn" onclick="selectModel('logistic_regression')">Logistic Regression</button>
+        <button class="model-btn" onclick="selectModel('gradient_boosting')">Gradient Boosting</button>
+    </div>
+
+    <h3 style="text-align:center;">Selected Model: <span id="selectedModel">Random Forest</span></h3>
+
+    <!-- APPS -->
+    <div class="apps">
+
+        <div class="app-card">
+            <h3>Netflix</h3>
+            <input type="number" id="netflix" placeholder="Churned Users">
+            <button onclick="predict('Netflix', 'netflix')">Predict</button>
+        </div>
+
+        <div class="app-card">
+            <h3>Amazon</h3>
+            <input type="number" id="amazon">
+            <button onclick="predict('Amazon', 'amazon')">Predict</button>
+        </div>
+
+        <div class="app-card">
+            <h3>Flipkart</h3>
+            <input type="number" id="flipkart">
+            <button onclick="predict('Flipkart', 'flipkart')">Predict</button>
+        </div>
+
+        <div class="app-card">
+            <h3>Swiggy</h3>
+            <input type="number" id="swiggy">
+            <button onclick="predict('Swiggy', 'swiggy')">Predict</button>
+        </div>
+
+        <div class="app-card">
+            <h3>Uber</h3>
+            <input type="number" id="uber">
+            <button onclick="predict('Uber', 'uber')">Predict</button>
+        </div>
+
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="result"></div>
+
+</div>
+
+<script>
+let selectedModel = "random_forest";
+
+function selectModel(model) {
+    selectedModel = model;
+    document.getElementById("selectedModel").innerText = model;
+}
+
+function predict(app, id) {
+    let churned = document.getElementById(id).value || 0;
+
+    let churnPercent = (churned / 1000) * 100;
+
+    let color = "green";
+    if (churnPercent > 70) color = "red";
+    else if (churnPercent >= 40) color = "yellow";
+
+    document.getElementById("result").innerHTML =
+        `${app} Churn Probability: ${churnPercent.toFixed(2)}%`;
+
+    let resultBox = document.getElementById("result");
+    resultBox.className = "result " + color;
+}
+</script>
+
+</body>
+</html>

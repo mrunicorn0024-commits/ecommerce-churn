@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualization Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        .chart-box {
+            width: 80%;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 400px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Model Performance Visualization</h1>
+
+    <!-- Accuracy Line Chart -->
+    <div class="chart-box">
+        <canvas id="accuracyChart"></canvas>
+    </div>
+
+    <!-- Precision Bar Chart -->
+    <div class="chart-box">
+        <canvas id="precisionChart"></canvas>
+    </div>
+
+    <!-- Recall Column Chart -->
+    <div class="chart-box">
+        <canvas id="recallChart"></canvas>
+    </div>
+
+    <!-- F1 Score Area Chart -->
+    <div class="chart-box">
+        <canvas id="f1Chart"></canvas>
+    </div>
+
+    <!-- Specificity Radar Chart -->
+    <div class="chart-box">
+        <canvas id="specChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+const models = ["Random Forest", "SVM", "Logistic Regression", "Gradient Boosting"];
+
+/* DATA (static for now, later we connect backend) */
+const accuracy = [0.82, 0.78, 0.76, 0.84];
+const precision = [0.81, 0.80, 0.73, 0.83];
+const recall = [0.76, 0.69, 0.71, 0.80];
+const f1 = [0.79, 0.74, 0.72, 0.82];
+const specificity = [0.84, 0.77, 0.75, 0.86];
+
+/* ACCURACY - LINE */
+new Chart(document.getElementById("accuracyChart"), {
+    type: 'line',
+    data: {
+        labels: models,
+        datasets: [{
+            label: 'Accuracy',
+            data: accuracy,
+            borderWidth: 2
+        }]
+    }
+});
+
+/* PRECISION - BAR */
+new Chart(document.getElementById("precisionChart"), {
+    type: 'bar',
+    data: {
+        labels: models,
+        datasets: [{
+            label: 'Precision',
+            data: precision,
+            borderWidth: 1
+        }]
+    }
+});
+
+/* RECALL - BAR */
+new Chart(document.getElementById("recallChart"), {
+    type: 'bar',
+    data: {
+        labels: models,
+        datasets: [{
+            label: 'Recall',
+            data: recall,
+            borderWidth: 1
+        }]
+    }
+});
+
+/* F1 - LINE (Area style) */
+new Chart(document.getElementById("f1Chart"), {
+    type: 'line',
+    data: {
+        labels: models,
+        datasets: [{
+            label: 'F1 Score',
+            data: f1,
+            fill: true,
+            borderWidth: 2
+        }]
+    }
+});
+
+/* SPECIFICITY - RADAR */
+new Chart(document.getElementById("specChart"), {
+    type: 'radar',
+    data: {
+        labels: models,
+        datasets: [{
+            label: 'Specificity',
+            data: specificity
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
